@@ -5,6 +5,7 @@ extension Requests {
         public let branding: UpdateAdminSettingsBranding?
         public let experimentation: UpdateAdminSettingsExperimentation?
         public let aggregationPeriod: AdminAggregationPeriod?
+        public let currency: AdminCurrency?
         /// Additional properties that are not explicitly defined in the schema
         public let additionalProperties: [String: JSONValue]
 
@@ -12,11 +13,13 @@ extension Requests {
             branding: UpdateAdminSettingsBranding? = nil,
             experimentation: UpdateAdminSettingsExperimentation? = nil,
             aggregationPeriod: AdminAggregationPeriod? = nil,
+            currency: AdminCurrency? = nil,
             additionalProperties: [String: JSONValue] = .init()
         ) {
             self.branding = branding
             self.experimentation = experimentation
             self.aggregationPeriod = aggregationPeriod
+            self.currency = currency
             self.additionalProperties = additionalProperties
         }
 
@@ -25,6 +28,7 @@ extension Requests {
             self.branding = try container.decodeIfPresent(UpdateAdminSettingsBranding.self, forKey: .branding)
             self.experimentation = try container.decodeIfPresent(UpdateAdminSettingsExperimentation.self, forKey: .experimentation)
             self.aggregationPeriod = try container.decodeIfPresent(AdminAggregationPeriod.self, forKey: .aggregationPeriod)
+            self.currency = try container.decodeIfPresent(AdminCurrency.self, forKey: .currency)
             self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
         }
 
@@ -34,6 +38,7 @@ extension Requests {
             try container.encodeIfPresent(self.branding, forKey: .branding)
             try container.encodeIfPresent(self.experimentation, forKey: .experimentation)
             try container.encodeIfPresent(self.aggregationPeriod, forKey: .aggregationPeriod)
+            try container.encodeIfPresent(self.currency, forKey: .currency)
         }
 
         /// Keys for encoding/decoding struct properties.
@@ -41,6 +46,7 @@ extension Requests {
             case branding
             case experimentation
             case aggregationPeriod
+            case currency
         }
     }
 }

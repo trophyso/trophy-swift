@@ -586,6 +586,41 @@ public final class UsersClient: Sendable {
         )
     }
 
+    /// Mark an API activation objective as completed for a user.
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import Trophy
+    ///
+    /// private func main() async throws {
+    ///     let client = TrophyApiClient(
+    ///         apiKey: "<value>",
+    ///         sdkVersion: "<X-SDK-VERSION>"
+    ///     )
+    ///
+    ///     _ = try await client.users.completeObjective(
+    ///         id: "user-123",
+    ///         key: "finish-onboarding",
+    ///         request: .init()
+    ///     )
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter id: The user's ID in your database.
+    /// - Parameter key: The activation objective's key.
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func completeObjective(id: String, key: String, request: Requests.CompleteObjectiveRequest, requestOptions: RequestOptions? = nil) async throws -> ObjectiveCompletionResponse {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/users/\(id)/objectives/\(key)/complete",
+            body: request,
+            requestOptions: requestOptions,
+            responseType: ObjectiveCompletionResponse.self
+        )
+    }
+
     /// Get a user's streak data.
     ///
     /// ```swift
@@ -762,7 +797,7 @@ public final class UsersClient: Sendable {
     ///
     /// - Parameter id: The user's ID in your database.
     /// - Parameter key: Unique key of the leaderboard as set when created.
-    /// - Parameter run: Specific run date in YYYY-MM-DD format. If not provided, returns the current run.
+    /// - Parameter run: Specific run date in YYYY-MM-DD format. If not provided, returns the user's current run, in their timezone, or the last run once the leaderboard has ended.
     /// - Parameter numEvents: The number of days to return in the leaderboard history for the user.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
     public func leaderboard(id: String, key: String, run: String? = nil, numEvents: Int? = nil, requestOptions: RequestOptions? = nil) async throws -> UserLeaderboardResponseWithHistory {

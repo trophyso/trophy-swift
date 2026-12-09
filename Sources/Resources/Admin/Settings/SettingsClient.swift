@@ -7,7 +7,7 @@ public final class SettingsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Get branding, experimentation, and aggregation settings.
+    /// Get branding, experimentation, aggregation and currency settings.
     ///
     /// ```swift
     /// import Foundation
@@ -35,7 +35,7 @@ public final class SettingsClient: Sendable {
         )
     }
 
-    /// Update branding, experimentation, and aggregation settings.
+    /// Update branding, experimentation, aggregation and currency settings.
     ///
     /// ```swift
     /// import Foundation
@@ -60,7 +60,8 @@ public final class SettingsClient: Sendable {
     ///             controlRatio: 10,
     ///             userActivationWindow: 14
     ///         ),
-    ///         aggregationPeriod: .weekly
+    ///         aggregationPeriod: .weekly,
+    ///         currency: .usd
     ///     ))
     /// }
     ///

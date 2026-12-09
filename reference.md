@@ -1795,6 +1795,100 @@ try await main()
 </dl>
 </details>
 
+<details><summary><code>client.users.<a href="/Sources/Resources/Users/UsersClient.swift">completeObjective</a>(id: String, key: String, request: Requests.CompleteObjectiveRequest, requestOptions: RequestOptions?) -> ObjectiveCompletionResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Mark an API activation objective as completed for a user.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Trophy
+
+private func main() async throws {
+    let client = TrophyApiClient(
+        apiKey: "<value>",
+        sdkVersion: "<X-SDK-VERSION>"
+    )
+
+    _ = try await client.users.completeObjective(
+        id: "user-123",
+        key: "finish-onboarding",
+        request: .init()
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — The user's ID in your database.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**key:** `String` — The activation objective's key.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request:** `Requests.CompleteObjectiveRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.users.<a href="/Sources/Resources/Users/UsersClient.swift">streak</a>(id: String, historyPeriods: Int?, requestOptions: RequestOptions?) -> StreakResponse</code></summary>
 <dl>
 <dd>
@@ -2246,7 +2340,7 @@ try await main()
 <dl>
 <dd>
 
-**run:** `String?` — Specific run date in YYYY-MM-DD format. If not provided, returns the current run.
+**run:** `String?` — Specific run date in YYYY-MM-DD format. If not provided, returns the user's current run, in their timezone, or the last run once the leaderboard has ended.
     
 </dd>
 </dl>
@@ -2989,7 +3083,7 @@ try await main()
 <dl>
 <dd>
 
-**run:** `String?` — Specific run date in YYYY-MM-DD format. If not provided, returns the current run.
+**run:** `String?` — Specific run date in YYYY-MM-DD format, on or before today in any timezone. If not provided, returns the current run, in the timezone of the user given by userId, or in UTC without one, or the last run once the leaderboard has ended.
     
 </dd>
 </dl>
@@ -4736,6 +4830,675 @@ try await main()
 </dl>
 </details>
 
+## Admin Plans
+<details><summary><code>client.admin.plans.<a href="/Sources/Resources/Admin/Plans/PlansClient.swift">list</a>(limit: Int?, skip: Int?, requestOptions: RequestOptions?) -> ListPlansResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List plans.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Trophy
+
+private func main() async throws {
+    let client = TrophyApiClient(
+        apiKey: "<value>",
+        sdkVersion: "<X-SDK-VERSION>"
+    )
+
+    _ = try await client.admin.plans.list(
+        limit: 1,
+        skip: 1
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**limit:** `Int?` — Number of records to return.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**skip:** `Int?` — Number of records to skip from the start of the list.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.admin.plans.<a href="/Sources/Resources/Admin/Plans/PlansClient.swift">create</a>(request: CreatePlansRequest, requestOptions: RequestOptions?) -> CreatePlansResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create plans.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Trophy
+
+private func main() async throws {
+    let client = TrophyApiClient(
+        apiKey: "<value>",
+        sdkVersion: "<X-SDK-VERSION>"
+    )
+
+    _ = try await client.admin.plans.create(request: [
+        CreatePlanRequestItem(
+            key: "pro",
+            name: "Pro",
+            price: 10,
+            interval: .month,
+            worth: 120
+        ),
+        CreatePlanRequestItem(
+            key: "quarterly",
+            name: "Quarterly",
+            price: 25,
+            interval: .month,
+            intervalCount: 3,
+            worth: 120
+        )
+    ])
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `CreatePlansRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.admin.plans.<a href="/Sources/Resources/Admin/Plans/PlansClient.swift">delete</a>(ids: [String]?, requestOptions: RequestOptions?) -> DeletePlansResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete plans by ID. Subscriptions to a deleted plan stay, with `plan` set to `null`.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Trophy
+
+private func main() async throws {
+    let client = TrophyApiClient(
+        apiKey: "<value>",
+        sdkVersion: "<X-SDK-VERSION>"
+    )
+
+    _ = try await client.admin.plans.delete(ids: [
+        "550e8400-e29b-41d4-a716-446655440000",
+        "550e8400-e29b-41d4-a716-446655440001"
+    ])
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**ids:** `[String]?` — Plan IDs to delete. Repeat the query param or provide a comma-separated list.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.admin.plans.<a href="/Sources/Resources/Admin/Plans/PlansClient.swift">update</a>(request: UpdatePlansRequest, requestOptions: RequestOptions?) -> UpdatePlansResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update plans by ID. Fields you leave out don't change.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Trophy
+
+private func main() async throws {
+    let client = TrophyApiClient(
+        apiKey: "<value>",
+        sdkVersion: "<X-SDK-VERSION>"
+    )
+
+    _ = try await client.admin.plans.update(request: [
+        UpdatePlanRequestItem(
+            id: "550e8400-e29b-41d4-a716-446655440000",
+            name: "Pro (annual)",
+            price: 100,
+            interval: .year
+        ),
+        UpdatePlanRequestItem(
+            id: "550e8400-e29b-41d4-a716-446655440001",
+            worth: 150
+        )
+    ])
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `UpdatePlansRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.admin.plans.<a href="/Sources/Resources/Admin/Plans/PlansClient.swift">get</a>(id: String, requestOptions: RequestOptions?) -> AdminPlan</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get a plan by ID.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Trophy
+
+private func main() async throws {
+    let client = TrophyApiClient(
+        apiKey: "<value>",
+        sdkVersion: "<X-SDK-VERSION>"
+    )
+
+    _ = try await client.admin.plans.get(id: "550e8400-e29b-41d4-a716-446655440000")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — The UUID of the plan to retrieve.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Admin Subscriptions
+<details><summary><code>client.admin.subscriptions.<a href="/Sources/Resources/Admin/Subscriptions/SubscriptionsClient.swift">list</a>(userId: String, limit: Int?, skip: Int?, requestOptions: RequestOptions?) -> ListSubscriptionsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List a user's subscriptions.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Trophy
+
+private func main() async throws {
+    let client = TrophyApiClient(
+        apiKey: "<value>",
+        sdkVersion: "<X-SDK-VERSION>"
+    )
+
+    _ = try await client.admin.subscriptions.list(
+        userId: "user-123",
+        limit: 1,
+        skip: 1
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**userId:** `String` — The user's ID in your database.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `Int?` — Number of records to return.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**skip:** `Int?` — Number of records to skip from the start of the list.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.admin.subscriptions.<a href="/Sources/Resources/Admin/Subscriptions/SubscriptionsClient.swift">set</a>(request: SetSubscriptionsRequest, requestOptions: RequestOptions?) -> SetSubscriptionsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create or replace subscriptions, each matched by `userId` and `key`. Send the whole subscription each time: fields you leave out reset to their defaults.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Trophy
+
+private func main() async throws {
+    let client = TrophyApiClient(
+        apiKey: "<value>",
+        sdkVersion: "<X-SDK-VERSION>"
+    )
+
+    _ = try await client.admin.subscriptions.set(request: [
+        SetSubscriptionRequestItem(
+            userId: "user-123",
+            key: "sub_1QxYz",
+            plan: "pro",
+            status: .trialing,
+            product: "pro_monthly",
+            startedAt: "2026-09-10T09:00:00Z",
+            trialEndsAt: "2026-09-17T09:00:00Z",
+            periodEndsAt: "2026-09-17T09:00:00Z"
+        )
+    ])
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `SetSubscriptionsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.admin.subscriptions.<a href="/Sources/Resources/Admin/Subscriptions/SubscriptionsClient.swift">delete</a>(ids: [String]?, requestOptions: RequestOptions?) -> DeleteSubscriptionsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete subscriptions by ID.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Trophy
+
+private func main() async throws {
+    let client = TrophyApiClient(
+        apiKey: "<value>",
+        sdkVersion: "<X-SDK-VERSION>"
+    )
+
+    _ = try await client.admin.subscriptions.delete(ids: [
+        "3c2b1a0f-9e8d-4c7b-a6f5-e4d3c2b1a0f9",
+        "550e8400-e29b-41d4-a716-446655440001"
+    ])
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**ids:** `[String]?` — Subscription IDs to delete. Repeat the query param or provide a comma-separated list.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Admin Leaderboards
 <details><summary><code>client.admin.leaderboards.<a href="/Sources/Resources/Admin/Leaderboards/AdminLeaderboardsClient.swift">list</a>(limit: Int?, skip: Int?, requestOptions: RequestOptions?) -> ListLeaderboardsResponse</code></summary>
 <dl>
@@ -5329,7 +6092,7 @@ try await main()
 <dl>
 <dd>
 
-Get branding, experimentation, and aggregation settings.
+Get branding, experimentation, aggregation and currency settings.
 </dd>
 </dl>
 </dd>
@@ -5395,7 +6158,7 @@ try await main()
 <dl>
 <dd>
 
-Update branding, experimentation, and aggregation settings.
+Update branding, experimentation, aggregation and currency settings.
 </dd>
 </dl>
 </dd>
@@ -5432,7 +6195,8 @@ private func main() async throws {
             controlRatio: 10,
             userActivationWindow: 14
         ),
-        aggregationPeriod: .weekly
+        aggregationPeriod: .weekly,
+        currency: .usd
     ))
 }
 

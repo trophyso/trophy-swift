@@ -67,7 +67,7 @@ public final class LeaderboardsClient: Sendable {
     /// - Parameter key: Unique key of the leaderboard as set when created.
     /// - Parameter offset: Number of rankings to skip for pagination.
     /// - Parameter limit: Maximum number of rankings to return. Cannot be greater than the size of the leaderboard.
-    /// - Parameter run: Specific run date in YYYY-MM-DD format. If not provided, returns the current run.
+    /// - Parameter run: Specific run date in YYYY-MM-DD format, on or before today in any timezone. If not provided, returns the current run, in the timezone of the user given by userId, or in UTC without one, or the last run once the leaderboard has ended.
     /// - Parameter userId: When provided, offset is relative to this user's position on the leaderboard. If the user is not found in the leaderboard, returns empty rankings array.
     /// - Parameter userAttributes: Attribute key and value to filter the rankings by, separated by a colon. For example, `city:London`. This parameter is required, and only valid for leaderboards with a breakdown attribute.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.

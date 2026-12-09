@@ -5,6 +5,8 @@ public final class AdminClient: Sendable {
     public let achievements: AdminAchievementsClient
     public let rewards: AdminRewardsClient
     public let metrics: AdminMetricsClient
+    public let plans: PlansClient
+    public let subscriptions: SubscriptionsClient
     public let leaderboards: AdminLeaderboardsClient
     public let streaks: AdminStreaksClient
     public let settings: SettingsClient
@@ -19,6 +21,8 @@ public final class AdminClient: Sendable {
         self.achievements = AdminAchievementsClient(config: config)
         self.rewards = AdminRewardsClient(config: config)
         self.metrics = AdminMetricsClient(config: config)
+        self.plans = PlansClient(config: config)
+        self.subscriptions = SubscriptionsClient(config: config)
         self.leaderboards = AdminLeaderboardsClient(config: config)
         self.streaks = AdminStreaksClient(config: config)
         self.settings = SettingsClient(config: config)
