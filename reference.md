@@ -4830,6 +4830,97 @@ try await main()
 </dl>
 </details>
 
+<details><summary><code>client.admin.metrics.<a href="/Sources/Resources/Admin/Metrics/AdminMetricsClient.swift">setBaselines</a>(request: Requests.SetMetricBaselinesRequest, requestOptions: RequestOptions?) -> SetMetricBaselinesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Set historical metric totals for users from before tracking started in Trophy.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Trophy
+
+private func main() async throws {
+    let client = TrophyApiClient(
+        apiKey: "<value>",
+        sdkVersion: "<X-SDK-VERSION>"
+    )
+
+    _ = try await client.admin.metrics.setBaselines(request: .init(baselines: [
+        SetMetricBaselinesRequestBaselinesItem(
+            user: AdminUpsertedUser(
+                id: "user-123",
+                email: "user@example.com",
+                tz: "Europe/London"
+            ),
+            metricId: "d01dcbcb-d51e-4c12-b054-dc811dcdc623",
+            value: 48000
+        ),
+        SetMetricBaselinesRequestBaselinesItem(
+            user: AdminUpsertedUser(
+                id: "user-456"
+            ),
+            metricId: "d01dcbcb-d51e-4c12-b054-dc811dcdc623",
+            value: 1200
+        )
+    ]))
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Requests.SetMetricBaselinesRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Admin Plans
 <details><summary><code>client.admin.plans.<a href="/Sources/Resources/Admin/Plans/PlansClient.swift">list</a>(limit: Int?, skip: Int?, requestOptions: RequestOptions?) -> ListPlansResponse</code></summary>
 <dl>

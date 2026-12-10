@@ -235,4 +235,50 @@ public final class AdminMetricsClient: Sendable {
             responseType: BatchEventsResponse.self
         )
     }
+
+    /// Set historical metric totals for users from before tracking started in Trophy.
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import Trophy
+    ///
+    /// private func main() async throws {
+    ///     let client = TrophyApiClient(
+    ///         apiKey: "<value>",
+    ///         sdkVersion: "<X-SDK-VERSION>"
+    ///     )
+    ///
+    ///     _ = try await client.admin.metrics.setBaselines(request: .init(baselines: [
+    ///         SetMetricBaselinesRequestBaselinesItem(
+    ///             user: AdminUpsertedUser(
+    ///                 id: "user-123",
+    ///                 email: "user@example.com",
+    ///                 tz: "Europe/London"
+    ///             ),
+    ///             metricId: "d01dcbcb-d51e-4c12-b054-dc811dcdc623",
+    ///             value: 48000
+    ///         ),
+    ///         SetMetricBaselinesRequestBaselinesItem(
+    ///             user: AdminUpsertedUser(
+    ///                 id: "user-456"
+    ///             ),
+    ///             metricId: "d01dcbcb-d51e-4c12-b054-dc811dcdc623",
+    ///             value: 1200
+    ///         )
+    ///     ]))
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func setBaselines(request: Requests.SetMetricBaselinesRequest, requestOptions: RequestOptions? = nil) async throws -> SetMetricBaselinesResponse {
+        return try await httpClient.performRequest(
+            method: .post,
+            path: "/metrics/baselines",
+            body: request,
+            requestOptions: requestOptions,
+            responseType: SetMetricBaselinesResponse.self
+        )
+    }
 }
