@@ -6,9 +6,11 @@ public struct MetricBaseline: Codable, Hashable, Sendable {
     public let userId: String
     /// The UUID of the metric.
     public let metricId: String
-    /// The baseline value set for this metric.
+    /// The event attribute value the baseline is for, or null for the metric's baseline.
+    public let eventAttribute: MetricBaselineEventAttribute?
+    /// The baseline value set.
     public let value: Double
-    /// The user's lifetime total for this metric, including the baseline.
+    /// The user's lifetime total for this metric, or for the event attribute value, including the baseline.
     public let total: Double
     /// IDs of achievements completed by setting this baseline.
     public let completedAchievementIds: [String]
@@ -18,6 +20,7 @@ public struct MetricBaseline: Codable, Hashable, Sendable {
     public init(
         userId: String,
         metricId: String,
+        eventAttribute: MetricBaselineEventAttribute? = nil,
         value: Double,
         total: Double,
         completedAchievementIds: [String],
@@ -25,6 +28,7 @@ public struct MetricBaseline: Codable, Hashable, Sendable {
     ) {
         self.userId = userId
         self.metricId = metricId
+        self.eventAttribute = eventAttribute
         self.value = value
         self.total = total
         self.completedAchievementIds = completedAchievementIds
@@ -35,6 +39,7 @@ public struct MetricBaseline: Codable, Hashable, Sendable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.userId = try container.decode(String.self, forKey: .userId)
         self.metricId = try container.decode(String.self, forKey: .metricId)
+        self.eventAttribute = try container.decodeIfPresent(MetricBaselineEventAttribute.self, forKey: .eventAttribute)
         self.value = try container.decode(Double.self, forKey: .value)
         self.total = try container.decode(Double.self, forKey: .total)
         self.completedAchievementIds = try container.decode([String].self, forKey: .completedAchievementIds)
@@ -46,6 +51,7 @@ public struct MetricBaseline: Codable, Hashable, Sendable {
         try encoder.encodeAdditionalProperties(self.additionalProperties)
         try container.encode(self.userId, forKey: .userId)
         try container.encode(self.metricId, forKey: .metricId)
+        try container.encodeIfPresent(self.eventAttribute, forKey: .eventAttribute)
         try container.encode(self.value, forKey: .value)
         try container.encode(self.total, forKey: .total)
         try container.encode(self.completedAchievementIds, forKey: .completedAchievementIds)
@@ -55,6 +61,7 @@ public struct MetricBaseline: Codable, Hashable, Sendable {
     enum CodingKeys: String, CodingKey, CaseIterable {
         case userId
         case metricId
+        case eventAttribute
         case value
         case total
         case completedAchievementIds
