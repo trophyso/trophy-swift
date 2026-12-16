@@ -16,6 +16,8 @@ public struct AdminPlan: Codable, Hashable, Sendable {
     public let intervalCount: Int?
     /// What a subscriber to the plan is worth to you, like their lifetime value (LTV).
     public let worth: Double
+    /// Entitlement IDs attached to this plan.
+    public let entitlementIds: [String]
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -27,6 +29,7 @@ public struct AdminPlan: Codable, Hashable, Sendable {
         interval: AdminPlanInterval? = nil,
         intervalCount: Int? = nil,
         worth: Double,
+        entitlementIds: [String],
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.id = id
@@ -36,6 +39,7 @@ public struct AdminPlan: Codable, Hashable, Sendable {
         self.interval = interval
         self.intervalCount = intervalCount
         self.worth = worth
+        self.entitlementIds = entitlementIds
         self.additionalProperties = additionalProperties
     }
 
@@ -48,6 +52,7 @@ public struct AdminPlan: Codable, Hashable, Sendable {
         self.interval = try container.decodeIfPresent(AdminPlanInterval.self, forKey: .interval)
         self.intervalCount = try container.decodeIfPresent(Int.self, forKey: .intervalCount)
         self.worth = try container.decode(Double.self, forKey: .worth)
+        self.entitlementIds = try container.decode([String].self, forKey: .entitlementIds)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -61,6 +66,7 @@ public struct AdminPlan: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.interval, forKey: .interval)
         try container.encodeIfPresent(self.intervalCount, forKey: .intervalCount)
         try container.encode(self.worth, forKey: .worth)
+        try container.encode(self.entitlementIds, forKey: .entitlementIds)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -72,5 +78,6 @@ public struct AdminPlan: Codable, Hashable, Sendable {
         case interval
         case intervalCount
         case worth
+        case entitlementIds
     }
 }

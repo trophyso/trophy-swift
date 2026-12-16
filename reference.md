@@ -4932,6 +4932,410 @@ try await main()
 </dl>
 </details>
 
+## Admin Entitlements
+<details><summary><code>client.admin.entitlements.<a href="/Sources/Resources/Admin/Entitlements/EntitlementsClient.swift">list</a>(limit: Int?, skip: Int?, requestOptions: RequestOptions?) -> ListEntitlementsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List entitlements.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Trophy
+
+private func main() async throws {
+    let client = TrophyApiClient(
+        apiKey: "<value>",
+        sdkVersion: "<X-SDK-VERSION>"
+    )
+
+    _ = try await client.admin.entitlements.list(
+        limit: 1,
+        skip: 1
+    )
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**limit:** `Int?` — Number of records to return.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**skip:** `Int?` — Number of records to skip from the start of the list.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.admin.entitlements.<a href="/Sources/Resources/Admin/Entitlements/EntitlementsClient.swift">create</a>(request: CreateEntitlementsRequest, requestOptions: RequestOptions?) -> CreateEntitlementsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Create entitlements.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Trophy
+
+private func main() async throws {
+    let client = TrophyApiClient(
+        apiKey: "<value>",
+        sdkVersion: "<X-SDK-VERSION>"
+    )
+
+    _ = try await client.admin.entitlements.create(request: [
+        CreateEntitlementRequestItem(
+            key: "unlimited-exports",
+            name: "Unlimited exports",
+            description: "Export reports to CSV and PDF without monthly limits."
+        ),
+        CreateEntitlementRequestItem(
+            key: "priority-support",
+            name: "Priority support"
+        )
+    ])
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `CreateEntitlementsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.admin.entitlements.<a href="/Sources/Resources/Admin/Entitlements/EntitlementsClient.swift">delete</a>(ids: [String]?, requestOptions: RequestOptions?) -> DeleteEntitlementsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Delete entitlements by ID. Deleted entitlements are removed from any plans they were attached to.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Trophy
+
+private func main() async throws {
+    let client = TrophyApiClient(
+        apiKey: "<value>",
+        sdkVersion: "<X-SDK-VERSION>"
+    )
+
+    _ = try await client.admin.entitlements.delete(ids: [
+        "660e8400-e29b-41d4-a716-446655440000",
+        "660e8400-e29b-41d4-a716-446655440001"
+    ])
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**ids:** `[String]?` — Entitlement IDs to delete. Repeat the query param or provide a comma-separated list.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.admin.entitlements.<a href="/Sources/Resources/Admin/Entitlements/EntitlementsClient.swift">update</a>(request: UpdateEntitlementsRequest, requestOptions: RequestOptions?) -> UpdateEntitlementsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update entitlements by ID. Fields you leave out don't change.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Trophy
+
+private func main() async throws {
+    let client = TrophyApiClient(
+        apiKey: "<value>",
+        sdkVersion: "<X-SDK-VERSION>"
+    )
+
+    _ = try await client.admin.entitlements.update(request: [
+        UpdateEntitlementRequestItem(
+            id: "660e8400-e29b-41d4-a716-446655440000",
+            name: "Unlimited data exports",
+            description: "Export CSV, PDF, and JSON reports."
+        ),
+        UpdateEntitlementRequestItem(
+            id: "660e8400-e29b-41d4-a716-446655440001"
+        )
+    ])
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `UpdateEntitlementsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.admin.entitlements.<a href="/Sources/Resources/Admin/Entitlements/EntitlementsClient.swift">get</a>(id: String, requestOptions: RequestOptions?) -> AdminEntitlement</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get an entitlement by ID.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Trophy
+
+private func main() async throws {
+    let client = TrophyApiClient(
+        apiKey: "<value>",
+        sdkVersion: "<X-SDK-VERSION>"
+    )
+
+    _ = try await client.admin.entitlements.get(id: "660e8400-e29b-41d4-a716-446655440000")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — The UUID of the entitlement to retrieve.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Admin Plans
 <details><summary><code>client.admin.plans.<a href="/Sources/Resources/Admin/Plans/PlansClient.swift">list</a>(limit: Int?, skip: Int?, requestOptions: RequestOptions?) -> ListPlansResponse</code></summary>
 <dl>
@@ -5060,7 +5464,10 @@ private func main() async throws {
             name: "Pro",
             price: 10,
             interval: .month,
-            worth: 120
+            worth: 120,
+            entitlementIds: [
+                "660e8400-e29b-41d4-a716-446655440000"
+            ]
         ),
         CreatePlanRequestItem(
             key: "quarterly",

@@ -14,6 +14,8 @@ public struct UpdatePlanRequestItem: Codable, Hashable, Sendable {
     public let intervalCount: Int?
     /// The new worth (LTV).
     public let worth: Double?
+    /// Replaces the plan's attached entitlements with these entitlement IDs. Leave out to keep existing attachments; pass `[]` to clear them.
+    public let entitlementIds: [String]?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -24,6 +26,7 @@ public struct UpdatePlanRequestItem: Codable, Hashable, Sendable {
         interval: AdminPlanInterval? = nil,
         intervalCount: Int? = nil,
         worth: Double? = nil,
+        entitlementIds: [String]? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.id = id
@@ -32,6 +35,7 @@ public struct UpdatePlanRequestItem: Codable, Hashable, Sendable {
         self.interval = interval
         self.intervalCount = intervalCount
         self.worth = worth
+        self.entitlementIds = entitlementIds
         self.additionalProperties = additionalProperties
     }
 
@@ -43,6 +47,7 @@ public struct UpdatePlanRequestItem: Codable, Hashable, Sendable {
         self.interval = try container.decodeIfPresent(AdminPlanInterval.self, forKey: .interval)
         self.intervalCount = try container.decodeIfPresent(Int.self, forKey: .intervalCount)
         self.worth = try container.decodeIfPresent(Double.self, forKey: .worth)
+        self.entitlementIds = try container.decodeIfPresent([String].self, forKey: .entitlementIds)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -55,6 +60,7 @@ public struct UpdatePlanRequestItem: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.interval, forKey: .interval)
         try container.encodeIfPresent(self.intervalCount, forKey: .intervalCount)
         try container.encodeIfPresent(self.worth, forKey: .worth)
+        try container.encodeIfPresent(self.entitlementIds, forKey: .entitlementIds)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -65,5 +71,6 @@ public struct UpdatePlanRequestItem: Codable, Hashable, Sendable {
         case interval
         case intervalCount
         case worth
+        case entitlementIds
     }
 }

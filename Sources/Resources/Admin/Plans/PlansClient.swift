@@ -62,7 +62,10 @@ public final class PlansClient: Sendable {
     ///             name: "Pro",
     ///             price: 10,
     ///             interval: .month,
-    ///             worth: 120
+    ///             worth: 120,
+    ///             entitlementIds: [
+    ///                 "660e8400-e29b-41d4-a716-446655440000"
+    ///             ]
     ///         ),
     ///         CreatePlanRequestItem(
     ///             key: "quarterly",
