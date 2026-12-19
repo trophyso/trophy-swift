@@ -12,6 +12,8 @@ public struct AdminIssue: Codable, Hashable, Sendable {
     public let metricId: String?
     /// The event attribute value of the metric baseline the issue relates to, when applicable.
     public let eventAttribute: MetricBaselineEventAttribute?
+    /// The ID of the points system the issue relates to, when applicable.
+    public let systemId: String?
     /// The zero-based index of the item the issue relates to, when no resource ID exists yet.
     public let index: Int?
     /// The severity level of the issue.
@@ -27,6 +29,7 @@ public struct AdminIssue: Codable, Hashable, Sendable {
         boostId: String? = nil,
         metricId: String? = nil,
         eventAttribute: MetricBaselineEventAttribute? = nil,
+        systemId: String? = nil,
         index: Int? = nil,
         severity: AdminIssueSeverity,
         message: String,
@@ -37,6 +40,7 @@ public struct AdminIssue: Codable, Hashable, Sendable {
         self.boostId = boostId
         self.metricId = metricId
         self.eventAttribute = eventAttribute
+        self.systemId = systemId
         self.index = index
         self.severity = severity
         self.message = message
@@ -50,6 +54,7 @@ public struct AdminIssue: Codable, Hashable, Sendable {
         self.boostId = try container.decodeIfPresent(String.self, forKey: .boostId)
         self.metricId = try container.decodeIfPresent(String.self, forKey: .metricId)
         self.eventAttribute = try container.decodeIfPresent(MetricBaselineEventAttribute.self, forKey: .eventAttribute)
+        self.systemId = try container.decodeIfPresent(String.self, forKey: .systemId)
         self.index = try container.decodeIfPresent(Int.self, forKey: .index)
         self.severity = try container.decode(AdminIssueSeverity.self, forKey: .severity)
         self.message = try container.decode(String.self, forKey: .message)
@@ -64,6 +69,7 @@ public struct AdminIssue: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.boostId, forKey: .boostId)
         try container.encodeIfPresent(self.metricId, forKey: .metricId)
         try container.encodeIfPresent(self.eventAttribute, forKey: .eventAttribute)
+        try container.encodeIfPresent(self.systemId, forKey: .systemId)
         try container.encodeIfPresent(self.index, forKey: .index)
         try container.encode(self.severity, forKey: .severity)
         try container.encode(self.message, forKey: .message)
@@ -76,6 +82,7 @@ public struct AdminIssue: Codable, Hashable, Sendable {
         case boostId
         case metricId
         case eventAttribute
+        case systemId
         case index
         case severity
         case message

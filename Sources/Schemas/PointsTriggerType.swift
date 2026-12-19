@@ -8,4 +8,5 @@ public enum PointsTriggerType: String, Codable, Hashable, CaseIterable, Sendable
     case time
     case userCreation = "user_creation"
     case reward
+    case adjustment
 }

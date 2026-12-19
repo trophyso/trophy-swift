@@ -6008,6 +6008,98 @@ try await main()
 </dl>
 </details>
 
+## Admin Points
+<details><summary><code>client.admin.points.<a href="/Sources/Resources/Admin/Points/AdminPointsClient.swift">setTotals</a>(request: Requests.SetPointsTotalsRequest, requestOptions: RequestOptions?) -> SetPointsTotalsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Set users' totals in points systems.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Trophy
+
+private func main() async throws {
+    let client = TrophyApiClient(
+        apiKey: "<value>",
+        sdkVersion: "<X-SDK-VERSION>"
+    )
+
+    _ = try await client.admin.points.setTotals(request: .init(totals: [
+        SetPointsTotalsRequestTotalsItem(
+            user: AdminUpsertedUser(
+                id: "user-123",
+                email: "user@example.com",
+                tz: "Europe/London"
+            ),
+            systemId: "0040fe51-6bce-4b44-b0ad-bddc4e123534",
+            total: 1200
+        ),
+        SetPointsTotalsRequestTotalsItem(
+            user: AdminUpsertedUser(
+                id: "user-456"
+            ),
+            systemId: "0040fe51-6bce-4b44-b0ad-bddc4e123534",
+            total: 300
+        )
+    ]))
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Requests.SetPointsTotalsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Admin Leaderboards
 <details><summary><code>client.admin.leaderboards.<a href="/Sources/Resources/Admin/Leaderboards/AdminLeaderboardsClient.swift">list</a>(limit: Int?, skip: Int?, requestOptions: RequestOptions?) -> ListLeaderboardsResponse</code></summary>
 <dl>
