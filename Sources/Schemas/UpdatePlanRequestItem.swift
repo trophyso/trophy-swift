@@ -8,7 +8,7 @@ public struct UpdatePlanRequestItem: Codable, Hashable, Sendable {
     public let name: String?
     /// The new price, or `null` to clear the price.
     public let price: Double?
-    /// The new interval, which resets `intervalCount` to 1 unless you send one. `null` makes the plan lifetime.
+    /// The new interval, which resets `intervalCount` to 1 unless you send one. `null` makes the usual price one-time.
     public let interval: AdminPlanInterval?
     /// The new interval count. Needs an interval.
     public let intervalCount: Int?

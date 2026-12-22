@@ -1,6 +1,6 @@
 import Foundation
 
-/// A plan. Amounts are in your settings' `currency`.
+/// A plan: a tier users pay for, like Pro, whatever their billing period. Its price and interval are its usual price, which subscriptions default to; each subscription keeps its own. Amounts are in your settings' `currency`.
 public struct AdminPlan: Codable, Hashable, Sendable {
     /// The plan's ID.
     public let id: String
@@ -8,11 +8,11 @@ public struct AdminPlan: Codable, Hashable, Sendable {
     public let key: String
     /// The plan's name.
     public let name: String
-    /// The price per billing period, or the one-time price of a lifetime plan.
+    /// The plan's usual price per billing period, or its one-time price when it has no interval.
     public let price: Double?
-    /// How often the plan renews; `null` for a lifetime plan.
+    /// How often the usual price renews; `null` when it's one-time.
     public let interval: AdminPlanInterval?
-    /// How many intervals make one billing period; `null` for a lifetime plan.
+    /// How many intervals make the usual price's billing period; `null` when it's one-time.
     public let intervalCount: Int?
     /// What a subscriber to the plan is worth to you, like their lifetime value (LTV).
     public let worth: Double

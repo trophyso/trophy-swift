@@ -6,9 +6,11 @@ public struct AdminSubscription: Codable, Hashable, Sendable {
     public let id: String
     /// The user's ID in your database.
     public let userId: String
-    /// The subscription's key, unique per user.
+    /// The subscription's key, unique per user and source. A Stripe subscription's is its ID, and a Stripe one-time purchase's is its Checkout Session ID. A RevenueCat subscription's or one-time purchase's is its ID.
     public let key: String
-    /// The plan's key, or `null` if the plan was deleted.
+    /// Where the subscription comes from. Only `api` subscriptions can be written and deleted through the Admin API; those from Stripe or RevenueCat are read-only.
+    public let source: AdminSubscriptionSource
+    /// The plan's key, or `null` if the plan was deleted, or the subscription's product grants no plan.
     public let plan: String?
     /// The product ID, usually from your billing provider.
     public let product: String?
@@ -42,6 +44,7 @@ public struct AdminSubscription: Codable, Hashable, Sendable {
         id: String,
         userId: String,
         key: String,
+        source: AdminSubscriptionSource,
         plan: String? = nil,
         product: String? = nil,
         status: AdminSubscriptionStatus,
@@ -61,6 +64,7 @@ public struct AdminSubscription: Codable, Hashable, Sendable {
         self.id = id
         self.userId = userId
         self.key = key
+        self.source = source
         self.plan = plan
         self.product = product
         self.status = status
@@ -83,6 +87,7 @@ public struct AdminSubscription: Codable, Hashable, Sendable {
         self.id = try container.decode(String.self, forKey: .id)
         self.userId = try container.decode(String.self, forKey: .userId)
         self.key = try container.decode(String.self, forKey: .key)
+        self.source = try container.decode(AdminSubscriptionSource.self, forKey: .source)
         self.plan = try container.decodeIfPresent(String.self, forKey: .plan)
         self.product = try container.decodeIfPresent(String.self, forKey: .product)
         self.status = try container.decode(AdminSubscriptionStatus.self, forKey: .status)
@@ -106,6 +111,7 @@ public struct AdminSubscription: Codable, Hashable, Sendable {
         try container.encode(self.id, forKey: .id)
         try container.encode(self.userId, forKey: .userId)
         try container.encode(self.key, forKey: .key)
+        try container.encode(self.source, forKey: .source)
         try container.encodeIfPresent(self.plan, forKey: .plan)
         try container.encodeIfPresent(self.product, forKey: .product)
         try container.encode(self.status, forKey: .status)
@@ -127,6 +133,7 @@ public struct AdminSubscription: Codable, Hashable, Sendable {
         case id
         case userId
         case key
+        case source
         case plan
         case product
         case status

@@ -6,11 +6,11 @@ public struct CreatePlanRequestItem: Codable, Hashable, Sendable {
     public let key: String
     /// The plan name.
     public let name: String
-    /// The price per billing period, or the one-time price of a lifetime plan.
+    /// The plan's usual price per billing period, or its one-time price when it has no interval.
     public let price: Double?
-    /// How often the plan renews. Leave out, or set to `null`, for a lifetime plan.
+    /// How often the usual price renews. Leave out, or set to `null`, when it's one-time.
     public let interval: AdminPlanInterval?
-    /// How many intervals make one billing period, like 3 with `interval: month` for a quarterly plan. Defaults to 1. Needs an `interval`.
+    /// How many intervals make the usual price's billing period, like 3 with `interval: month` for a quarterly price. Defaults to 1. Needs an `interval`.
     public let intervalCount: Int?
     /// What a subscriber to the plan is worth to you, like their lifetime value (LTV).
     public let worth: Double
