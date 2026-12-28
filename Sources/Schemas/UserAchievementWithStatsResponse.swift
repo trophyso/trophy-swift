@@ -37,6 +37,8 @@ public struct UserAchievementWithStatsResponse: Codable, Hashable, Sendable {
     public let eventAttributes: [AchievementResponseEventAttributesItem]?
     /// The date and time the achievement was completed, in ISO 8601 format. Null if the achievement has not been completed.
     public let achievedAt: Date?
+    /// The user's current total for the metric, counting only events that match `eventAttributes` (only applicable if trigger = 'metric')
+    public let currentMetricValue: Double?
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
@@ -59,6 +61,7 @@ public struct UserAchievementWithStatsResponse: Codable, Hashable, Sendable {
         eventAttribute: AchievementResponseEventAttribute? = nil,
         eventAttributes: [AchievementResponseEventAttributesItem]? = nil,
         achievedAt: Date? = nil,
+        currentMetricValue: Double? = nil,
         additionalProperties: [String: JSONValue] = .init()
     ) {
         self.completions = completions
@@ -79,6 +82,7 @@ public struct UserAchievementWithStatsResponse: Codable, Hashable, Sendable {
         self.eventAttribute = eventAttribute
         self.eventAttributes = eventAttributes
         self.achievedAt = achievedAt
+        self.currentMetricValue = currentMetricValue
         self.additionalProperties = additionalProperties
     }
 
@@ -102,6 +106,7 @@ public struct UserAchievementWithStatsResponse: Codable, Hashable, Sendable {
         self.eventAttribute = try container.decodeIfPresent(AchievementResponseEventAttribute.self, forKey: .eventAttribute)
         self.eventAttributes = try container.decodeIfPresent([AchievementResponseEventAttributesItem].self, forKey: .eventAttributes)
         self.achievedAt = try container.decodeIfPresent(Date.self, forKey: .achievedAt)
+        self.currentMetricValue = try container.decodeIfPresent(Double.self, forKey: .currentMetricValue)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
@@ -126,6 +131,7 @@ public struct UserAchievementWithStatsResponse: Codable, Hashable, Sendable {
         try container.encodeIfPresent(self.eventAttribute, forKey: .eventAttribute)
         try container.encodeIfPresent(self.eventAttributes, forKey: .eventAttributes)
         try container.encodeIfPresent(self.achievedAt, forKey: .achievedAt)
+        try container.encodeIfPresent(self.currentMetricValue, forKey: .currentMetricValue)
     }
 
     /// Keys for encoding/decoding struct properties.
@@ -148,5 +154,6 @@ public struct UserAchievementWithStatsResponse: Codable, Hashable, Sendable {
         case eventAttribute
         case eventAttributes
         case achievedAt
+        case currentMetricValue
     }
 }

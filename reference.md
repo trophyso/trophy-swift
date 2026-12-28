@@ -1020,7 +1020,7 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.users.<a href="/Sources/Resources/Users/UsersClient.swift">metricEventSummary</a>(id: String, key: String, aggregation: UsersMetricEventSummaryRequestAggregation, startDate: String, endDate: String, requestOptions: RequestOptions?) -> [UsersMetricEventSummaryResponseItem]</code></summary>
+<details><summary><code>client.users.<a href="/Sources/Resources/Users/UsersClient.swift">metricEventSummary</a>(id: String, key: String, aggregation: UsersMetricEventSummaryRequestAggregation, startDate: String, endDate: String, eventAttributes: String?, requestOptions: RequestOptions?) -> [UsersMetricEventSummaryResponseItem]</code></summary>
 <dl>
 <dd>
 
@@ -1061,7 +1061,8 @@ private func main() async throws {
         key: "words-written",
         aggregation: .daily,
         startDate: "2024-01-01",
-        endDate: "2024-01-31"
+        endDate: "2024-01-31",
+        eventAttributes: "source:mobile"
     )
 }
 
@@ -1113,6 +1114,14 @@ try await main()
 <dd>
 
 **endDate:** `String` — The end date for the data range in YYYY-MM-DD format. The endDate must be after the startDate, and the date range must not exceed 400 days.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**eventAttributes:** `String?` — Optional event attribute key and value to filter the events by, separated by a colon. For example, `source:mobile`. Only one event attribute is supported.
     
 </dd>
 </dl>

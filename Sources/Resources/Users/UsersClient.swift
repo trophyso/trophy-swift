@@ -295,7 +295,8 @@ public final class UsersClient: Sendable {
     ///         key: "words-written",
     ///         aggregation: .daily,
     ///         startDate: "2024-01-01",
-    ///         endDate: "2024-01-31"
+    ///         endDate: "2024-01-31",
+    ///         eventAttributes: "source:mobile"
     ///     )
     /// }
     ///
@@ -307,15 +308,17 @@ public final class UsersClient: Sendable {
     /// - Parameter aggregation: The time period over which to aggregate the event data.
     /// - Parameter startDate: The start date for the data range in YYYY-MM-DD format. The startDate must be before the endDate, and the date range must not exceed 400 days.
     /// - Parameter endDate: The end date for the data range in YYYY-MM-DD format. The endDate must be after the startDate, and the date range must not exceed 400 days.
+    /// - Parameter eventAttributes: Optional event attribute key and value to filter the events by, separated by a colon. For example, `source:mobile`. Only one event attribute is supported.
     /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
-    public func metricEventSummary(id: String, key: String, aggregation: UsersMetricEventSummaryRequestAggregation, startDate: String, endDate: String, requestOptions: RequestOptions? = nil) async throws -> [UsersMetricEventSummaryResponseItem] {
+    public func metricEventSummary(id: String, key: String, aggregation: UsersMetricEventSummaryRequestAggregation, startDate: String, endDate: String, eventAttributes: String? = nil, requestOptions: RequestOptions? = nil) async throws -> [UsersMetricEventSummaryResponseItem] {
         return try await httpClient.performRequest(
             method: .get,
             path: "/users/\(id)/metrics/\(key)/event-summary",
             queryParams: [
                 "aggregation": .string(aggregation.rawValue), 
                 "startDate": .string(startDate), 
-                "endDate": .string(endDate)
+                "endDate": .string(endDate), 
+                "eventAttributes": eventAttributes.map { .string($0) }
             ],
             requestOptions: requestOptions,
             responseType: [UsersMetricEventSummaryResponseItem].self
