@@ -1983,80 +1983,6 @@ try await main()
 </dl>
 </details>
 
-<details><summary><code>client.users.<a href="/Sources/Resources/Users/UsersClient.swift">personalBestsStreak</a>(id: String, requestOptions: RequestOptions?) -> PersonalBestStreakResponse</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-Get a user's longest streak.
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```swift
-import Foundation
-import Trophy
-
-private func main() async throws {
-    let client = TrophyApiClient(
-        apiKey: "<value>",
-        sdkVersion: "<X-SDK-VERSION>"
-    )
-
-    _ = try await client.users.personalBestsStreak(id: "userId")
-}
-
-try await main()
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**id:** `String` — ID of the user.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
 <details><summary><code>client.users.<a href="/Sources/Resources/Users/UsersClient.swift">points</a>(id: String, key: String, awards: Int?, requestOptions: RequestOptions?) -> GetUserPointsResponse</code></summary>
 <dl>
 <dd>
@@ -10132,6 +10058,81 @@ try await main()
 <dd>
 
 **request:** `Requests.UpdateStreakSettingsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Users PersonalBests
+<details><summary><code>client.users.personalBests.<a href="/Sources/Resources/Users/PersonalBests/PersonalBestsClient.swift">streak</a>(id: String, requestOptions: RequestOptions?) -> PersonalBestStreakResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get a user's longest streak.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Trophy
+
+private func main() async throws {
+    let client = TrophyApiClient(
+        apiKey: "<value>",
+        sdkVersion: "<X-SDK-VERSION>"
+    )
+
+    _ = try await client.users.personalBests.streak(id: "userId")
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `String` — ID of the user.
     
 </dd>
 </dl>
