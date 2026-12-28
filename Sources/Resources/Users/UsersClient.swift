@@ -660,6 +660,35 @@ public final class UsersClient: Sendable {
         )
     }
 
+    /// Get a user's longest streak.
+    ///
+    /// ```swift
+    /// import Foundation
+    /// import Trophy
+    ///
+    /// private func main() async throws {
+    ///     let client = TrophyApiClient(
+    ///         apiKey: "<value>",
+    ///         sdkVersion: "<X-SDK-VERSION>"
+    ///     )
+    ///
+    ///     _ = try await client.users.personalBestsStreak(id: "userId")
+    /// }
+    ///
+    /// try await main()
+    /// ```
+    ///
+    /// - Parameter id: ID of the user.
+    /// - Parameter requestOptions: Additional options for configuring the request, such as custom headers or timeout settings.
+    public func personalBestsStreak(id: String, requestOptions: RequestOptions? = nil) async throws -> PersonalBestStreakResponse {
+        return try await httpClient.performRequest(
+            method: .get,
+            path: "/users/\(id)/personal-bests/streak",
+            requestOptions: requestOptions,
+            responseType: PersonalBestStreakResponse.self
+        )
+    }
+
     /// Get a user's points for a specific points system.
     ///
     /// ```swift
