@@ -1,7 +1,7 @@
 import Foundation
 
-public struct UpdateAdminSettingsBrandingAppIcon: Codable, Hashable, Sendable {
-    /// The URL of the app icon image.
+public struct AdminBrandKitLogo: Codable, Hashable, Sendable {
+    /// The URL of the logo image.
     public let url: String
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]

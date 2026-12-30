@@ -11,6 +11,7 @@ public final class AdminClient: Sendable {
     public let points: AdminPointsClient
     public let leaderboards: AdminLeaderboardsClient
     public let streaks: AdminStreaksClient
+    public let brandKit: BrandKitClient
     public let settings: SettingsClient
     public let applicationApiKeys: ApplicationApiKeysClient
     public let environments: EnvironmentsClient
@@ -28,6 +29,7 @@ public final class AdminClient: Sendable {
         self.points = AdminPointsClient(config: config)
         self.leaderboards = AdminLeaderboardsClient(config: config)
         self.streaks = AdminStreaksClient(config: config)
+        self.brandKit = BrandKitClient(config: config)
         self.settings = SettingsClient(config: config)
         self.applicationApiKeys = ApplicationApiKeysClient(config: config)
         self.environments = EnvironmentsClient(config: config)

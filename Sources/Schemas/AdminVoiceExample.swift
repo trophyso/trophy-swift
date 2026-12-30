@@ -1,33 +1,41 @@
 import Foundation
 
-public struct AdminSettingsBrandingLogo: Codable, Hashable, Sendable {
-    /// The URL of the logo image.
-    public let url: String
+/// A message that sounds like the app.
+public struct AdminVoiceExample: Codable, Hashable, Sendable {
+    /// The channel the message is for.
+    public let channel: AdminVoiceExampleChannel
+    /// The message.
+    public let text: String
     /// Additional properties that are not explicitly defined in the schema
     public let additionalProperties: [String: JSONValue]
 
     public init(
-        url: String,
+        channel: AdminVoiceExampleChannel,
+        text: String,
         additionalProperties: [String: JSONValue] = .init()
     ) {
-        self.url = url
+        self.channel = channel
+        self.text = text
         self.additionalProperties = additionalProperties
     }
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.decode(String.self, forKey: .url)
+        self.channel = try container.decode(AdminVoiceExampleChannel.self, forKey: .channel)
+        self.text = try container.decode(String.self, forKey: .text)
         self.additionalProperties = try decoder.decodeAdditionalProperties(using: CodingKeys.self)
     }
 
     public func encode(to encoder: Encoder) throws -> Void {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try encoder.encodeAdditionalProperties(self.additionalProperties)
-        try container.encode(self.url, forKey: .url)
+        try container.encode(self.channel, forKey: .channel)
+        try container.encode(self.text, forKey: .text)
     }
 
     /// Keys for encoding/decoding struct properties.
     enum CodingKeys: String, CodingKey, CaseIterable {
-        case url
+        case channel
+        case text
     }
 }

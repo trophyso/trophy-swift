@@ -6689,6 +6689,156 @@ try await main()
 </dl>
 </details>
 
+## Admin BrandKit
+<details><summary><code>client.admin.brandKit.<a href="/Sources/Resources/Admin/BrandKit/BrandKitClient.swift">get</a>(requestOptions: RequestOptions?) -> AdminBrandKit</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get the brand kit.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Trophy
+
+private func main() async throws {
+    let client = TrophyApiClient(
+        apiKey: "<value>",
+        sdkVersion: "<X-SDK-VERSION>"
+    )
+
+    _ = try await client.admin.brandKit.get()
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.admin.brandKit.<a href="/Sources/Resources/Admin/BrandKit/BrandKitClient.swift">update</a>(request: Requests.UpdateAdminBrandKitRequest, requestOptions: RequestOptions?) -> AdminBrandKit</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Update the brand kit.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```swift
+import Foundation
+import Trophy
+
+private func main() async throws {
+    let client = TrophyApiClient(
+        apiKey: "<value>",
+        sdkVersion: "<X-SDK-VERSION>"
+    )
+
+    _ = try await client.admin.brandKit.update(request: .init(
+        appDescription: "A language learning app for adults.",
+        additionalGuardrails: "Never compare us to other language apps.",
+        destinations: [
+            AdminDestination(
+                url: "https://app.example.com/lessons",
+                description: "Every lesson, for messages about learning."
+            )
+        ]
+    ))
+}
+
+try await main()
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `Requests.UpdateAdminBrandKitRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `RequestOptions?` — Additional options for configuring the request, such as custom headers or timeout settings.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Admin Settings
 <details><summary><code>client.admin.settings.<a href="/Sources/Resources/Admin/Settings/SettingsClient.swift">get</a>(requestOptions: RequestOptions?) -> AdminSettings</code></summary>
 <dl>
@@ -6702,7 +6852,7 @@ try await main()
 <dl>
 <dd>
 
-Get branding, experimentation, aggregation and currency settings.
+Get experimentation, aggregation and currency settings.
 </dd>
 </dl>
 </dd>
@@ -6768,7 +6918,7 @@ try await main()
 <dl>
 <dd>
 
-Update branding, experimentation, aggregation and currency settings.
+Update experimentation, aggregation and currency settings.
 </dd>
 </dl>
 </dd>
@@ -6793,14 +6943,6 @@ private func main() async throws {
     )
 
     _ = try await client.admin.settings.update(request: .init(
-        branding: UpdateAdminSettingsBranding(
-            appName: "Trophy",
-            appUrl: "https://app.example.com",
-            brandColor: "#1a2b3c",
-            logo: UpdateAdminSettingsBrandingLogo(
-                url: "https://cdn.example.com/logo.png"
-            )
-        ),
         experimentation: UpdateAdminSettingsExperimentation(
             controlRatio: 10,
             userActivationWindow: 14

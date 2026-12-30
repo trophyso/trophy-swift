@@ -7,7 +7,7 @@ public final class SettingsClient: Sendable {
         self.httpClient = HTTPClient(config: config)
     }
 
-    /// Get branding, experimentation, aggregation and currency settings.
+    /// Get experimentation, aggregation and currency settings.
     ///
     /// ```swift
     /// import Foundation
@@ -35,7 +35,7 @@ public final class SettingsClient: Sendable {
         )
     }
 
-    /// Update branding, experimentation, aggregation and currency settings.
+    /// Update experimentation, aggregation and currency settings.
     ///
     /// ```swift
     /// import Foundation
@@ -48,14 +48,6 @@ public final class SettingsClient: Sendable {
     ///     )
     ///
     ///     _ = try await client.admin.settings.update(request: .init(
-    ///         branding: UpdateAdminSettingsBranding(
-    ///             appName: "Trophy",
-    ///             appUrl: "https://app.example.com",
-    ///             brandColor: "#1a2b3c",
-    ///             logo: UpdateAdminSettingsBrandingLogo(
-    ///                 url: "https://cdn.example.com/logo.png"
-    ///             )
-    ///         ),
     ///         experimentation: UpdateAdminSettingsExperimentation(
     ///             controlRatio: 10,
     ///             userActivationWindow: 14
